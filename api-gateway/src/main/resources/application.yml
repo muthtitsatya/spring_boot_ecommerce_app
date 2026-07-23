@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/v1/auth/**,/v1/me
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/v1/products/**,/v1/categories/**
+        - id: shopping-service
+          uri: lb://shopping-service
+          predicates:
+            - Path=/v1/cart/**,/v1/favorites/**,/v1/orders/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
