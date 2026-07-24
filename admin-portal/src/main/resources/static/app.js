@@ -358,16 +358,18 @@ async function renderOrders(page, statusFilter) {
     if (statusFilter) qs.set('status', statusFilter);
     const data = await api('/v1/admin/orders?' + qs.toString());
     const rows = data.items.map((o) => (
-      '<tr><td>' + escapeHtml(o.order_id) + '</td><td>' + o.items.length + ' item(s)</td>' +
+      '<tr><td>' + escapeHtml(o.order_id) + '</td><td>' + escapeHtml(o.user_id) + '</td>' +
+      '<td>' + o.items.length + ' item(s)</td>' +
       '<td>' + o.total_price + '</td>' +
       '<td><select data-status-for="' + escapeHtml(o.order_id) + '">' +
       ORDER_STATUSES.map((s) => '<option value="' + s + '" ' + (s === o.status ? 'selected' : '') + '>' + s + '</option>').join('') +
       '</select></td>' +
-      '<td>' + new Date(o.created_at).toLocaleString() + '</td></tr>'
+      '<td>' + new Date(o.created_at).toLocaleString() + '</td>' +
+      '<td class="actions"><button class="btn secondary" data-view="' + escapeHtml(o.order_id) + '">View</button></td></tr>'
     )).join('');
     const wrap = document.getElementById('order-table-wrap');
     wrap.innerHTML = data.items.length
-      ? '<table><thead><tr><th>Order ID</th><th>Items</th><th>Total</th><th>Status</th><th>Created</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      ? '<table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         paginationHtml(data.page, data.page_size, data.total)
       : '<div class="empty-state">No orders found.</div>';
 
@@ -380,9 +382,34 @@ async function renderOrders(page, statusFilter) {
         renderOrders(page, statusFilter);
       }
     }));
+    wrap.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+      const order = data.items.find((o) => o.order_id === b.dataset.view);
+      openOrderDetail(order);
+    }));
   } catch (err) {
     document.getElementById('order-table-wrap').innerHTML = '<div class="empty-state">' + escapeHtml(err.message) + '</div>';
   }
+}
+
+function openOrderDetail(order) {
+  const itemRows = order.items.map((i) => (
+    '<tr><td>' + escapeHtml(i.product_id) + '</td><td>' + i.quantity + '</td>' +
+    '<td>' + i.unit_price + '</td><td>' + i.line_total + '</td></tr>'
+  )).join('');
+  const addr = order.shipping_address || {};
+  openModal('Order ' + order.order_id, (
+    '<p><strong>Customer:</strong> ' + escapeHtml(order.user_id) + '</p>' +
+    '<p><strong>Status:</strong> ' + escapeHtml(order.status) + '</p>' +
+    '<p><strong>Placed:</strong> ' + new Date(order.created_at).toLocaleString() + '</p>' +
+    '<p><strong>Shipping address:</strong><br />' +
+    escapeHtml(addr.line1 || '-') + ', ' + escapeHtml(addr.city || '-') + ', ' + escapeHtml(addr.country || '-') + '</p>' +
+    '<table><thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead>' +
+    '<tbody>' + itemRows + '</tbody></table>' +
+    '<p style="margin-top:0.75rem"><strong>Order total:</strong> ' + order.total_price + '</p>' +
+    '<div class="modal-actions"><button type="button" class="btn secondary" id="order-detail-close">Close</button></div>'
+  ), () => {
+    document.getElementById('order-detail-close').addEventListener('click', closeModal);
+  });
 }
 
 // ---------- Audit log ----------

@@ -67,6 +67,18 @@ public class Order {
 		return totalPrice;
 	}
 
+	public String getShippingLine1() {
+		return shippingLine1;
+	}
+
+	public String getShippingCity() {
+		return shippingCity;
+	}
+
+	public String getShippingCountry() {
+		return shippingCountry;
+	}
+
 	public Instant getCreatedAt() {
 		return createdAt;
 	}

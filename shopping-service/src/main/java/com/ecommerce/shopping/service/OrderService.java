@@ -6,6 +6,7 @@ import com.ecommerce.shopping.dto.CreateOrderRequest;
 import com.ecommerce.shopping.dto.OrderItemResponse;
 import com.ecommerce.shopping.dto.OrderListResponse;
 import com.ecommerce.shopping.dto.OrderResponse;
+import com.ecommerce.shopping.dto.ShippingAddress;
 import com.ecommerce.shopping.model.CartItem;
 import com.ecommerce.shopping.model.Order;
 import com.ecommerce.shopping.model.OrderItem;
@@ -82,6 +83,8 @@ public class OrderService {
 		List<OrderItemResponse> itemResponses = items.stream()
 				.map(i -> new OrderItemResponse(i.getProductId(), i.getQuantity(), i.getUnitPrice(), i.lineTotal()))
 				.toList();
-		return new OrderResponse(order.getId(), itemResponses, order.getTotalPrice(), order.getStatus(), order.getCreatedAt());
+		var shippingAddress = new ShippingAddress(order.getShippingLine1(), order.getShippingCity(), order.getShippingCountry());
+		return new OrderResponse(order.getId(), order.getUserId(), itemResponses, order.getTotalPrice(), order.getStatus(),
+				shippingAddress, order.getCreatedAt());
 	}
 }
