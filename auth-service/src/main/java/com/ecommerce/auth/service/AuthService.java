@@ -86,8 +86,8 @@ public class AuthService {
 	}
 
 	private AuthResponse issueTokens(User user) {
-		String accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail());
-		String refreshTokenRaw = jwtService.generateRefreshToken(user.getId(), user.getEmail());
+		String accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), user.getRole().name());
+		String refreshTokenRaw = jwtService.generateRefreshToken(user.getId(), user.getEmail(), user.getRole().name());
 		RefreshToken refreshToken = new RefreshToken(UUID.randomUUID().toString(), user.getId(),
 				hash(refreshTokenRaw), Instant.now().plusSeconds(604800));
 		refreshTokenRepository.save(refreshToken);

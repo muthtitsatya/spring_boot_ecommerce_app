@@ -54,6 +54,7 @@ in Eureka:
 ./gradlew.bat :product-service:bootRun
 ./gradlew.bat :shopping-service:bootRun
 ./gradlew.bat :api-gateway:bootRun
+./gradlew.bat :admin-portal:bootRun
 ```
 
 (On macOS/Linux use `./gradlew` instead of `./gradlew.bat`.)
@@ -114,6 +115,15 @@ curl -X POST http://localhost:8080/v1/orders \
 ```
 
 Full endpoint reference: [`API.md`](API.md).
+
+### Admin portal
+
+Open `http://localhost:8090` and sign in with the auto-seeded bootstrap admin account:
+`admin@ecommerce.local` / `Admin@12345` (override via `app.admin-bootstrap.email` /
+`app.admin-bootstrap.password` in `auth-service`'s config before any real deployment).
+It covers user management (roles), product master data (CRUD/search/pagination), order
+status management, a summary dashboard, and per-service audit logs — all `/v1/admin/**`
+endpoints, gated to the `ADMIN` role via the JWT `role` claim.
 
 ## 5. API documentation (Swagger)
 

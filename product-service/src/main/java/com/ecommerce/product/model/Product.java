@@ -45,6 +45,22 @@ public class Product {
 	protected Product() {
 	}
 
+	public Product(String id, String name, String type, int price, Integer offPrice, boolean isAvailable,
+			double rating, String about, List<String> images, List<String> sizesNumerical,
+			List<String> sizesCategorical) {
+		this.id = id;
+		this.name = name;
+		this.type = type;
+		this.price = price;
+		this.offPrice = offPrice;
+		this.isAvailable = isAvailable;
+		this.rating = rating;
+		this.about = about;
+		this.images = images;
+		this.sizesNumerical = sizesNumerical;
+		this.sizesCategorical = sizesCategorical;
+	}
+
 	public String getId() {
 		return id;
 	}
@@ -53,40 +69,80 @@ public class Product {
 		return name;
 	}
 
+	public void setName(String name) {
+		this.name = name;
+	}
+
 	public String getType() {
 		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
 	}
 
 	public int getPrice() {
 		return price;
 	}
 
+	public void setPrice(int price) {
+		this.price = price;
+	}
+
 	public Integer getOffPrice() {
 		return offPrice;
+	}
+
+	public void setOffPrice(Integer offPrice) {
+		this.offPrice = offPrice;
 	}
 
 	public boolean isAvailable() {
 		return isAvailable;
 	}
 
+	public void setAvailable(boolean available) {
+		isAvailable = available;
+	}
+
 	public double getRating() {
 		return rating;
+	}
+
+	public void setRating(double rating) {
+		this.rating = rating;
 	}
 
 	public String getAbout() {
 		return about;
 	}
 
+	public void setAbout(String about) {
+		this.about = about;
+	}
+
 	public List<String> getImages() {
 		return images;
+	}
+
+	public void setImages(List<String> images) {
+		this.images = images;
 	}
 
 	public List<String> getSizesNumerical() {
 		return sizesNumerical;
 	}
 
+	public void setSizesNumerical(List<String> sizesNumerical) {
+		this.sizesNumerical = sizesNumerical;
+	}
+
 	public List<String> getSizesCategorical() {
 		return sizesCategorical;
+	}
+
+	public void setSizesCategorical(List<String> sizesCategorical) {
+		this.sizesCategorical = sizesCategorical;
 	}
 
 	public int unitPrice() {

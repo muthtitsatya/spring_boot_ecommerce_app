@@ -24,9 +24,12 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService) throws Exception {
 		http.csrf(AbstractHttpConfigurer::disable)
 				.sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.exceptionHandling(eh -> eh.authenticationEntryPoint(new com.ecommerce.common.security.UnauthorizedEntryPoint()))
+				.exceptionHandling(eh -> eh
+						.authenticationEntryPoint(new com.ecommerce.common.security.UnauthorizedEntryPoint())
+						.accessDeniedHandler(new com.ecommerce.common.security.ForbiddenAccessDeniedHandler()))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers("/v1/auth/**", "/actuator/**", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
+						.requestMatchers("/v1/admin/**").hasRole("ADMIN")
 						.anyRequest().authenticated())
 				.addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
 		return http.build();
