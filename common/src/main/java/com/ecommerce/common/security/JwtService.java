@@ -24,19 +24,20 @@ public class JwtService {
 		this.key = Keys.hmacShaKeyFor(properties.getSecret().getBytes(java.nio.charset.StandardCharsets.UTF_8));
 	}
 
-	public String generateAccessToken(String userId, String email) {
-		return generateToken(userId, email, "access", properties.getAccessTokenTtlSeconds());
+	public String generateAccessToken(String userId, String email, String role) {
+		return generateToken(userId, email, role, "access", properties.getAccessTokenTtlSeconds());
 	}
 
-	public String generateRefreshToken(String userId, String email) {
-		return generateToken(userId, email, "refresh", properties.getRefreshTokenTtlSeconds());
+	public String generateRefreshToken(String userId, String email, String role) {
+		return generateToken(userId, email, role, "refresh", properties.getRefreshTokenTtlSeconds());
 	}
 
-	private String generateToken(String userId, String email, String type, long ttlSeconds) {
+	private String generateToken(String userId, String email, String role, String type, long ttlSeconds) {
 		Instant now = Instant.now();
 		return Jwts.builder()
 				.subject(userId)
 				.claim("email", email)
+				.claim("role", role)
 				.claim("type", type)
 				.issuedAt(Date.from(now))
 				.expiration(Date.from(now.plusSeconds(ttlSeconds)))

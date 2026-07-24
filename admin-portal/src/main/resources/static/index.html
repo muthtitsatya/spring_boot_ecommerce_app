@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>E-Commerce Admin Portal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-view" class="login-view">
+  <form id="login-form" class="login-card">
+    <h1>Admin Portal</h1>
+    <p class="muted">Sign in with an ADMIN account</p>
+    <label>Email</label>
+    <input type="email" id="login-email" required autocomplete="username" />
+    <label>Password</label>
+    <input type="password" id="login-password" required autocomplete="current-password" />
+    <button type="submit">Sign In</button>
+    <p id="login-error" class="error"></p>
+  </form>
+</div>
+
+<div id="app-view" class="app-view hidden">
+  <aside class="sidebar">
+    <h2>Admin Portal</h2>
+    <nav>
+      <button class="nav-link active" data-view="dashboard">Dashboard</button>
+      <button class="nav-link" data-view="users">Users</button>
+      <button class="nav-link" data-view="products">Products (Master Data)</button>
+      <button class="nav-link" data-view="orders">Orders</button>
+      <button class="nav-link" data-view="audit">Audit Log</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="current-user" class="current-user"></div>
+      <button id="logout-btn" class="secondary">Logout</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div id="view-dashboard" class="view"></div>
+    <div id="view-users" class="view hidden"></div>
+    <div id="view-products" class="view hidden"></div>
+    <div id="view-orders" class="view hidden"></div>
+    <div id="view-audit" class="view hidden"></div>
+  </main>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title"></h3>
+      <button id="modal-close" class="icon-btn">&times;</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
